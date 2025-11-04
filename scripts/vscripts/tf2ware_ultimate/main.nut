@@ -589,7 +589,7 @@ function Ware_SetupThemeSounds()
 		local theme = GetThemeForSound(sound_name)
 		
 		// special case as this is a late change and I don't want to update every theme
-		// if no failure_all is defined then fallback to failure
+		// if no failure_all or victory_all is defined then fallback to their regular equivalent
 		local search_name = sound_name
 		if (sound_name == "failure_all" && Ware_Theme != default_theme && theme == default_theme)
 		{
@@ -600,6 +600,16 @@ function Ware_SetupThemeSounds()
 				theme = fallback_theme
 				search_name = "failure"
 			}
+		}
+		else if (sound_name == "victory_all" && Ware_Theme != default_theme && theme == default_theme)
+		{
+			local fallback_theme = GetThemeForSound("victory")
+			// only fallback if the victory sound is overriden
+			if (fallback_theme != default_theme)
+			{
+				theme = fallback_theme
+				search_name = "victory"
+			}			
 		}
 			
 		Ware_CurrentThemeSounds[sound_name] <- 
@@ -2074,7 +2084,7 @@ function Ware_FinishMinigameInternal()
 		if (all_passed)
 		{
 			overlay = "hud/tf2ware_ultimate/default_victory_all"
-			sound = "victory"
+			sound = "victory_all"
 		}
 		else if (all_failed)
 		{
@@ -2183,7 +2193,9 @@ function Ware_FinishMinigameInternal()
 	Ware_MinigameOverlay2Set = false
 	
 	local sound_duration = Max(Ware_GetThemeSoundDuration("victory"), Ware_GetThemeSoundDuration("failure"))
-	if (all_failed)
+	if (all_passed)
+		sound_duration = Ware_GetThemeSoundDuration("victory_all")
+	else if (all_failed)
 		sound_duration = Ware_GetThemeSoundDuration("failure_all")
 	
 	if ((Ware_MinigamesPlayed > Ware_GetBossThreshold() && Ware_BossgamesPlayed >= Ware_GetBossCount()) 
