@@ -2,7 +2,7 @@
 const WARE_MINIGAME_VERSION     = 8
 const WARE_BOSSGAME_VERSION     = 2
 const WARE_SPECIALROUND_VERSION = 8
-const WARE_THEME_VERSION        = 4
+const WARE_THEME_VERSION        = 5
 
 // everytime any mp3 sound is changed AND the map is *publicly* updated
 // this must be incremented to prevent mp3 caching errors due to an engine bug
